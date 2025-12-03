@@ -3,7 +3,11 @@ package dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public class ExperienceRequest {
     @NotBlank
     private String jobTitle;
@@ -20,43 +24,4 @@ public class ExperienceRequest {
 
     private String companyName;
 
-    public String getJobTitle() {
-        return jobTitle;
-    }
-
-    public void setJobTitle(String jobTitle) {
-        this.jobTitle = jobTitle;
-    }
-
-    public String getFromMonthYear() {
-        return fromMonthYear;
-    }
-
-    public void setFromMonthYear(String fromMonthYear) {
-        this.fromMonthYear = fromMonthYear;
-    }
-
-    public String getToMonthYear() {
-        return toMonthYear;
-    }
-
-    public void setToMonthYear(String toMonthYear) {
-        this.toMonthYear = toMonthYear;
-    }
-
-    public String getJobDescription() {
-        return jobDescription;
-    }
-
-    public void setJobDescription(String jobDescription) {
-        this.jobDescription = jobDescription;
-    }
-
-    public String getCompanyName() {
-        return companyName;
-    }
-
-    public void setCompanyName(String companyName) {
-        this.companyName = companyName;
-    }
 }

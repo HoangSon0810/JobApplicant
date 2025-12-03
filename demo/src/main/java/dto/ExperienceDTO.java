@@ -1,5 +1,10 @@
 package dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 public class ExperienceDTO {
     private String id;
     private String jobTitle;
@@ -8,51 +13,5 @@ public class ExperienceDTO {
     private String toMonthYear;
     private String jobDescription;
 
-    public String getId() {
-        return id;
-    }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getJobTitle() {
-        return jobTitle;
-    }
-
-    public void setJobTitle(String jobTitle) {
-        this.jobTitle = jobTitle;
-    }
-
-    public String getCompanyName() {
-        return companyName;
-    }
-
-    public void setCompanyName(String companyName) {
-        this.companyName = companyName;
-    }
-
-    public String getFromMonthYear() {
-        return fromMonthYear;
-    }
-
-    public void setFromMonthYear(String fromMonthYear) {
-        this.fromMonthYear = fromMonthYear;
-    }
-
-    public String getToMonthYear() {
-        return toMonthYear;
-    }
-
-    public void setToMonthYear(String toMonthYear) {
-        this.toMonthYear = toMonthYear;
-    }
-
-    public String getJobDescription() {
-        return jobDescription;
-    }
-
-    public void setJobDescription(String jobDescription) {
-        this.jobDescription = jobDescription;
-    }
 }

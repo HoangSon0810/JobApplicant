@@ -32,7 +32,6 @@ public class ApplicantProfile {
             ed.setInstitution(e.getInstitution());
             ed.setFromYear(e.getFromYear());
             ed.setToYear(e.getToYear());
-            ed.setCurrent(e.getCurrent());
             ed.setGpa(e.getGPA());
             return ed;
         }).collect(Collectors.toList());
