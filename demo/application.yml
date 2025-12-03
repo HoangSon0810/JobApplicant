@@ -1,0 +1,15 @@
+spring:
+  data:
+    mongodb:
+      database:job-applicant
+    #add host/port/uri for your environment
+    jackson:
+      serialization:
+        WRITE_DATE_AS_TIMESTAMPS: false
+
+server:
+  port:8080
+
+logging:
+  level:
+    root: INFO
