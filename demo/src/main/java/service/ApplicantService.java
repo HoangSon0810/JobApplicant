@@ -1,53 +1,80 @@
 package service;
 
+import dto.ApplicantResponseDTO;
 import dto.ApplicantUpdateRequest;
+import lombok.RequiredArgsConstructor;
 import model.Applicant;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import model.Education;
+
+import model.Experience;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import repository.ApplicantRepository;
+import repository.EducationRepository;
+import repository.ExperienceRepository;
 
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
+@Transactional
 public class ApplicantService {
     private final ApplicantRepository applicantRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
+    private final EducationRepository educationRepository;
+    private final ExperienceRepository experienceRepository;
+    private final ApplicantProfile applicantProfile;
 
-    @Autowired
-    public ApplicantService(ApplicantRepository applicantRepository){
-        this.applicantRepository = applicantRepository;
-        this.passwordEncoder = new BCryptPasswordEncoder();
-    }
 
     public Optional<Applicant> getById(String id){
         return applicantRepository.findById(id);
     }
 
-    public Applicant updateProfile(String applicantId, ApplicantUpdateRequest update){
-        Applicant a = applicantRepository.findById(applicantId)
-                .orElseThrow(() -> new IllegalArgumentException("Applicant not found"));
+    //Get full profile
+    public ApplicantResponseDTO getProfileByEmail (String email){
+        Applicant applicant = applicantRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Applicant not found" + email));
 
+        List<Education> educations = educationRepository.findByApplicantId(applicant.getId());
+        List<Experience> experiences = experienceRepository.findByApplicantId(applicant.getId());
+
+        return applicantProfile.assemble(applicant,educations,experiences);
+    }
+
+    public ApplicantResponseDTO updateProfile(String email, ApplicantUpdateRequest update){
+        Applicant a = applicantRepository.findByEmail(email)
+                .orElseThrow(()-> new RuntimeException("Applicant not found"));
+
+        //Only update fields that are not null/empty
+        if(update.getPhone() != null) a.setPhone(update.getPhone());
+        if(update.getAddress() != null) a.setAddress(update.getAddress());
+        if(update.getCity() != null) a.setCity(update.getCity());
+        if(update.getCountry() != null) a.setCountry(update.getCountry());
+        if(update.getObjectiveSummary() != null) a.setObjectiveSummary(update.getObjectiveSummary());
+
+        //Email update (with uniqueness check)
         if(update.getEmail() != null && !update.getEmail().equals(a.getEmail())){
-            //ensure unique email
-            applicantRepository.findByEmail(update.getEmail()).ifPresent(existing ->{
-                throw new IllegalArgumentException("Email already in use");
-            });
+            if(applicantRepository.existsByEmail(update.getEmail())){
+                throw new RuntimeException("Email already exists");
+            }
             a.setEmail(update.getEmail());
         }
 
+        //Password update (only if provided)
         if(update.getPassword() != null && !update.getPassword().isBlank()) {
-            //hash password
             a.setPassword(passwordEncoder.encode(update.getPassword()));
         }
 
-        a.setPhone(update.getPhone());
-        a.setAddress(update.getAddress());
-        a.setCity(update.getCity());
-        a.setCountry(update.getCountry());
-        a.setObjectiveSummary(update.getObjectiveSummary());
+        a.setUpdatedAt(Instant.now());
+        applicantRepository.save(a);
 
-        return applicantRepository.save(a);
+        //Return fresh full profile
+        List<Education> educations = educationRepository.findByApplicantId(a.getId());
+        List<Experience> experiences = experienceRepository.findByApplicantId(a.getId());
+        return applicantProfile.assemble(a, educations, experiences);
     }
 }

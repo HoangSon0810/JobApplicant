@@ -8,4 +8,6 @@ import java.util.List;
 
 public interface EducationRepository extends MongoRepository<Education,String> {
     List<Education> findByApplicantIdOrderByFromYearDesc (String applicantId);
+
+    List<Education> findByApplicantId(String applicantId);
 }

@@ -8,4 +8,6 @@ import java.util.List;
 
 public interface ExperienceRepository extends MongoRepository<Experience,String> {
     List<Experience> findByApplicantIdOrderByFromMonthYearDesc (String applicantId);
+
+    List<Experience> findByApplicantId(String applicantId);
 }
