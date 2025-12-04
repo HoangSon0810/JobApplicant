@@ -9,6 +9,13 @@ spring:
 server:
   port:8080
 
+jwt:
+  secret: "${JWT_SECRET:mySecretKeyForJWTTokenGenerationPleaseChangeInProductionThisIsVeryLongSecretKey123456789}"
+  issuer: "${JWT_ISSUER:JobApplicantSystem}"
+  expirationMs: "${JWT_EXPIRATION_MS:86400000}"
+  header: "Authorization"
+  prefix: "Bearer "
+
 logging:
   level:
     root: INFO

@@ -4,9 +4,11 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.data.mongodb.core.MongoTemplate;
 
 @SpringBootApplication
+@ComponentScan(basePackages = {"applicant", "auth", "common"})
 public class JobApplicantDemoApplication {
     public static void main(String[] args) {
         SpringApplication.run(JobApplicantDemoApplication.class, args);
