@@ -3,6 +3,7 @@ package dto;
 import lombok.Getter;
 import lombok.Setter;
 
+//Used when server sends data to clients (GET)
 @Getter
 @Setter
 public class ExperienceDTO {
@@ -12,6 +13,5 @@ public class ExperienceDTO {
     private String fromMonthYear;
     private String toMonthYear;
     private String jobDescription;
-
 
 }

@@ -1,7 +1,7 @@
 package controller;
 
-import dto.ApplicantResponseDTO;
-import dto.ApplicantUpdateRequest;
+import dto.ApplicantDTO;
+import dto.ApplicantRequest;
 import jakarta.validation.Valid;
 import model.Applicant;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,14 +37,14 @@ public class ApplicantController {
 
     // GET
     @GetMapping("/profile/{email}")
-    public ResponseEntity<ApplicantResponseDTO> getProfile(@PathVariable String email) {
+    public ResponseEntity<ApplicantDTO> getProfile(@PathVariable String email) {
         // This assumes principal.getName() returns applicantId. Adapt to your auth.
         return ResponseEntity.ok(applicantService.getProfileByEmail(email));
     }
 
     // PUT
     @PutMapping("/profile/{email}")
-    public ResponseEntity<ApplicantResponseDTO> updateProfile(@PathVariable String email, @Valid @RequestBody ApplicantUpdateRequest request){
+    public ResponseEntity<ApplicantDTO> updateProfile(@PathVariable String email, @Valid @RequestBody ApplicantRequest request){
         return ResponseEntity.ok(applicantService.updateProfile(email,request));
     }
 
@@ -55,7 +55,7 @@ public class ApplicantController {
                                             @RequestParam(required = false) String city,
                                             @RequestParam(required = false) String address) {
         String applicantId = principal.getName();
-        ApplicantUpdateRequest req = new ApplicantUpdateRequest();
+        ApplicantRequest req = new ApplicantRequest();
         req.setCountry(country);
         req.setCity(city);
         req.setAddress(address);
@@ -65,7 +65,7 @@ public class ApplicantController {
 
     // GET /applicant/{id}
     @GetMapping("/{id}")
-    public ResponseEntity<ApplicantResponseDTO> getById(@PathVariable String id) {
+    public ResponseEntity<ApplicantDTO> getById(@PathVariable String id) {
         Applicant a = applicantService.getById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Applicant not found"));
         return ResponseEntity.ok(assembler.assemble(a,

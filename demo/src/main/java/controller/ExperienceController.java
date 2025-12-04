@@ -23,10 +23,9 @@ public class ExperienceController {
     }
 
     @PostMapping
-    public ResponseEntity<Experience> addExperience(@AuthenticationPrincipal Principal principal,
-                                                    @Validated @RequestBody ExperienceRequest request){
-        String applicantId = principal.getName();
-        Experience e = experienceService.addExperience(applicantId, request);
+    public ResponseEntity<Experience> addExperience(@Validated @RequestBody ExperienceRequest request){
+
+        Experience e = experienceService.addExperience(request);
         return ResponseEntity.ok(e);
     }
 
@@ -34,7 +33,7 @@ public class ExperienceController {
     public ResponseEntity<?> deleteExperience(@AuthenticationPrincipal Principal principal,
                                               @PathVariable String id){
         String applicantId = principal.getName();
-        experienceService .deleteExperience(applicantId, id);
+        experienceService .deleteExperienceByApplicant(applicantId, id);
         return ResponseEntity.noContent().build();
     }
 }

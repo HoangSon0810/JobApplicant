@@ -3,6 +3,7 @@ package dto;
 import lombok.Getter;
 import lombok.Setter;
 
+//Used when server sends data to clients (GET)
 @Getter
 @Setter
 public class EducationDTO {

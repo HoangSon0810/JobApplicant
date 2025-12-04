@@ -1,5 +1,8 @@
+//DONE
+
 package service;
 
+import dto.EducationDTO;
 import dto.EducationRequest;
 import model.Education;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +23,8 @@ public class EducationService {
         this.educationRepository = educationRepository;
     }
 
-    public Education addEducation (String applicantId, EducationRequest request){
+    //ADD
+    public Education addEducation (EducationRequest request){
         //Validate years
         if(request.getCurrent() == null) request.setCurrent(false);
         if(!request.getCurrent() && request.getToYear() != null && request.getToYear() < request.getFromYear()) {
@@ -31,7 +35,7 @@ public class EducationService {
         }
 
         Education e = new Education();
-        e.setApplicantId(applicantId);
+
         e.setDegree(request.getDegree());
         e.setInstitution(request.getInstitution());
         e.setFromYear(request.getFromYear());
@@ -44,7 +48,41 @@ public class EducationService {
         return educationRepository.save(e);
     }
 
-    public void deleteEducation(String applicantId, String educationId){
+    //UPDATE
+    public Education updateEducation(String applicantId, String educationId, EducationRequest request){
+        Education education = educationRepository.findById(educationId)
+                .orElseThrow(() -> new IllegalArgumentException("Cant find education with id: " + educationId));
+
+        //Security check
+        if(!education.getApplicantId().equals(applicantId)){
+            throw new SecurityException("Not allowed to edit another user's education");
+        }
+
+        //Validate years logic
+        boolean isCurrent = request.getCurrent() != null && request.getCurrent();
+        if(!isCurrent && request.getToYear() != null && request.getToYear() < request.getFromYear()){
+            throw new IllegalArgumentException("toYear must be equal or greater than fromYear");
+        }
+
+        //Validate GPA
+        if(request.getGPA() != null && (request.getGPA() < 0 || request.getGPA() > 4)){
+            throw new IllegalArgumentException("GPA must be between 0 and 4");
+        }
+
+        //Update fields
+        education.setDegree(request.getDegree());
+        education.setInstitution(request.getInstitution());
+        education.setFromYear(request.getFromYear());
+        education.setToYear(isCurrent ? null : request.getToYear());
+        education.setCurrent(isCurrent);
+        education.setGPA(request.getGPA());
+        education.setUpdatedAt(Instant.now());
+
+        return educationRepository.save(education);
+    }
+
+    //DELETE
+    public void deleteEducationByApplicant(String applicantId, String educationId){
         Education e = educationRepository.findById(educationId)
                 .orElseThrow(() -> new IllegalArgumentException("Education not found"));
 
@@ -54,8 +92,33 @@ public class EducationService {
         educationRepository.deleteById(educationId);
     }
 
-    public List<Education> listForApplicant (String applicantId){
-        return educationRepository.findByApplicantIdOrderByFromYearDesc(applicantId);
+    //GET all for applicant
+    public List<EducationDTO> getEducationsByApplicantId (String applicantId){
+        return educationRepository.findByApplicantIdOrderByFromYearDesc(applicantId)
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
 
+    //GET one by ID
+    public EducationDTO getEducationById(String applicantId, String educationId){
+        Education education = educationRepository.findById(educationId)
+                .orElseThrow(()-> new IllegalArgumentException("Education not found"));
+        if(!education.getApplicantId().equals(applicantId)){
+            throw new SecurityException("Not authorized");
+        }
+        return toDTO(education);
+    }
+
+    public EducationDTO toDTO(Education education){
+        EducationDTO educationDTO = new EducationDTO();
+        educationDTO.setId(education.getId());
+        educationDTO.setDegree(education.getDegree());
+        educationDTO.setInstitution(education.getInstitution());
+        educationDTO.setFromYear(education.getFromYear());
+        educationDTO.setToYear(education.getToYear());
+        educationDTO.setCurrent(education.isCurrent());
+        educationDTO.setGpa(education.getGPA());
+        return educationDTO;
+    }
 }

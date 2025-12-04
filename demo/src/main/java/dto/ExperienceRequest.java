@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
+//Used when clients send data to server (POST/PUT)
 @Getter
 @Setter
 public class ExperienceRequest {

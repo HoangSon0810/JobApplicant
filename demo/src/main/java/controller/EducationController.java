@@ -27,7 +27,7 @@ public class EducationController {
     public ResponseEntity<Education> addEducation(@AuthenticationPrincipal Principal principal,
                                                   @Validated @RequestBody EducationRequest request){
         String applicantId = principal.getName();
-        Education e = educationService.addEducation(applicantId, request);
+        Education e = educationService.addEducation(request);
         return ResponseEntity.ok(e);
     }
 
@@ -35,7 +35,7 @@ public class EducationController {
     public ResponseEntity<?> deleteEducation(@AuthenticationPrincipal Principal principal,
                                              @PathVariable String id){
         String applicantId = principal.getName();
-        educationService.deleteEducation(applicantId, id);
+        educationService.deleteEducationByApplicant(applicantId, id);
         return ResponseEntity.noContent().build();
     }
 }

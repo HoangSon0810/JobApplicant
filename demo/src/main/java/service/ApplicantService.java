@@ -1,7 +1,7 @@
 package service;
 
-import dto.ApplicantResponseDTO;
-import dto.ApplicantUpdateRequest;
+import dto.ApplicantDTO;
+import dto.ApplicantRequest;
 import lombok.RequiredArgsConstructor;
 import model.Applicant;
 import model.Education;
@@ -34,8 +34,8 @@ public class ApplicantService {
         return applicantRepository.findById(id);
     }
 
-    //Get full profile
-    public ApplicantResponseDTO getProfileByEmail (String email){
+    //GET profile
+    public ApplicantDTO getProfileByEmail (String email){
         Applicant applicant = applicantRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Applicant not found" + email));
 
@@ -45,7 +45,8 @@ public class ApplicantService {
         return applicantProfile.assemble(applicant,educations,experiences);
     }
 
-    public ApplicantResponseDTO updateProfile(String email, ApplicantUpdateRequest update){
+    //UPDATE
+    public ApplicantDTO updateProfile(String email, ApplicantRequest update){
         Applicant a = applicantRepository.findByEmail(email)
                 .orElseThrow(()-> new RuntimeException("Applicant not found"));
 

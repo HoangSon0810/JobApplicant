@@ -31,6 +31,9 @@ public class Applicant {
     private String city;
     private String country;
 
+    private String profileImageUrl;
+    private Boolean isActivated = true;
+    private Boolean isArchived = false;
     private String objectiveSummary;
 
     @CreatedDate
@@ -38,5 +41,7 @@ public class Applicant {
 
     @LastModifiedDate
     private Instant updatedAt;
+
+    private Instant deletedAt;
 
 }

@@ -4,13 +4,14 @@ import lombok.*;
 
 import java.util.List;
 
+//Used when server sends data to clients (GET)
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @ToString
-public class ApplicantResponseDTO {
+public class ApplicantDTO {
     private String id;
     private String email;
     private String phone;

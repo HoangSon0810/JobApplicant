@@ -1,6 +1,6 @@
 package service;
 
-import dto.ApplicantResponseDTO;
+import dto.ApplicantDTO;
 import dto.EducationDTO;
 import dto.ExperienceDTO;
 import model.Applicant;
@@ -15,8 +15,8 @@ import java.util.stream.Collectors;
 @Component
 public class ApplicantProfile {
 
-    public ApplicantResponseDTO assemble(Applicant applicant, List<Education> educations, List<Experience> experiences){
-        ApplicantResponseDTO dto = new ApplicantResponseDTO();
+    public ApplicantDTO assemble(Applicant applicant, List<Education> educations, List<Experience> experiences){
+        ApplicantDTO dto = new ApplicantDTO();
         dto.setId(applicant.getId());
         dto.setEmail(applicant.getEmail());
         dto.setPhone(applicant.getPhone());
