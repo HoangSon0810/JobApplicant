@@ -25,6 +25,4 @@ public class ResumeController {
         return ResponseEntity.ok(r);
     }
 
-    @GetMapping
-    public ResponseEntity<ResumeDTO> getResume
 }

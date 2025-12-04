@@ -63,13 +63,5 @@ public class ApplicantController {
         return ResponseEntity.ok().build();
     }
 
-    // GET /applicant/{id}
-    @GetMapping("/{id}")
-    public ResponseEntity<ApplicantDTO> getById(@PathVariable String id) {
-        Applicant a = applicantService.getById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Applicant not found"));
-        return ResponseEntity.ok(assembler.assemble(a,
-                educationService.listForApplicant(id),
-                experienceService.listForApplicant(id)));
-    }
+
 }
