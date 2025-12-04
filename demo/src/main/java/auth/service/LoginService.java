@@ -42,14 +42,9 @@ public class LoginService {
             throw new DisabledException("Account is not activated");
         }
 
-        // Verify password
-        if (!passwordEncoder.matches(loginRequest.getPassword(), applicant.getPassword())) {
-            throw new BadCredentialsException("Invalid email or password");
-        }
-
         // Authenticate using Spring Security
         try {
-            Authentication authentication = authenticationManager.authenticate(
+            authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword())
             );
         } catch (AuthenticationException e) {

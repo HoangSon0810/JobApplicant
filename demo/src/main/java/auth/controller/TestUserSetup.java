@@ -30,7 +30,6 @@ public class TestUserSetup {
                 applicantRepository.save(testUser);
                 System.out.println("✓ Test user created:");
                 System.out.println("  Email: " + testEmail);
-                System.out.println("  Password: password123");
                 System.out.println("  ID: " + testUser.getId());
             } else {
                 System.out.println("✓ Test user already exists: " + testEmail);
