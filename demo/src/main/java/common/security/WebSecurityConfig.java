@@ -45,6 +45,9 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, DaoAuthenticationProvider authenticationProvider) throws Exception {
         http
+            // CSRF protection is disabled for stateless JWT authentication
+            // JWT tokens in Authorization headers are not vulnerable to CSRF attacks
+            // (unlike session cookies). This is standard practice for REST APIs.
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
