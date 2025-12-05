@@ -27,7 +27,7 @@ public class LoginService {
     }
 
     public LoginResponse login (LoginRequest request){
-        //Find applicant
+        //Find applicant by email
         Applicant applicant = applicantRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Invalid credentials"));
 
@@ -36,12 +36,12 @@ public class LoginService {
             throw new IllegalArgumentException("Account is not activated. Please check your email");
         }
 
-        //Authenticate password
+        //Authenticate email and password
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
         );
 
-        //Generate token with applicantId
+        //Generate token with applicantId and role
         String token = jwtTokenUtil.generateToken(applicant.getId(), applicant.getRole());
         return LoginResponse.builder()
                 .token(token)

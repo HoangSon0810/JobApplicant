@@ -14,6 +14,7 @@ public class MongoConfig {
 
     @Bean
     public MongoClient mongoClient() {
+        //IDE talks with MongoDB Atlas
         return MongoClients.create(
                 "mongodb+srv://nghoangson0810_db_user:s08102000@hoangson0810.pilwf1u.mongodb.net/ApplicantProfile?retryWrites=true&w=majority"
         );

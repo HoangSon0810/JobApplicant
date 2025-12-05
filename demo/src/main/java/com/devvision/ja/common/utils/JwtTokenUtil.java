@@ -42,9 +42,18 @@ public class JwtTokenUtil {
                .compact();
     }
 
+    private Claims getClaims(String token){
+        return Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
+
     public String getRole(String token){
         return getClaims(token).getSubject();
     }
+
     public String getUserId(String token){
         return getClaims(token).getSubject();
     }
@@ -56,13 +65,5 @@ public class JwtTokenUtil {
         } catch (Exception e){
             return false;
         }
-    }
-
-    private Claims getClaims(String token){
-        return Jwts.parser()
-                .verifyWith(getSigningKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
     }
 }

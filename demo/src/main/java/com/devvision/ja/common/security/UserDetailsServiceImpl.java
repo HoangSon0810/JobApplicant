@@ -19,6 +19,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         this.applicantRepository = applicantRepository;
     }
 
+    //Function run automatically whenever call /auth/login to check
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         Applicant applicant = applicantRepository.findByEmail(email)
@@ -31,7 +32,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         return User.builder()
                 .username(applicant.getEmail())
                 .password(applicant.getPassword())
-                .authorities(Collections.emptyList())  // or empty list
+                .authorities("Role: " + applicant.getRole().name())  // or empty list
                 .accountExpired(false)
                 .accountLocked(false)
                 .credentialsExpired(false)
