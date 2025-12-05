@@ -21,15 +21,18 @@ public class Applicant {
     @Id
     private String id = UUID.randomUUID().toString();
 
+    private String fullName;
+
     @Indexed(unique = true)
     private String email;
 
     private String password; //store hash password (bcrypt)
 
     private String phone;
-    private String address;
+    private String stressAddress;
     private String city;
     private String country;
+    private Role role;
 
     private String profileImageUrl;
     private Boolean isActivated = false;

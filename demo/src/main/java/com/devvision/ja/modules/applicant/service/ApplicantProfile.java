@@ -21,7 +21,7 @@ public class ApplicantProfile {
         dto.setId(applicant.getId());
         dto.setEmail(applicant.getEmail());
         dto.setPhone(applicant.getPhone());
-        dto.setAddress(applicant.getAddress());
+        dto.setStreetAddress(applicant.getStressAddress());
         dto.setCity(applicant.getCity());
         dto.setCountry(applicant.getCountry());
         dto.setObjectiveSummary(applicant.getObjectiveSummary());

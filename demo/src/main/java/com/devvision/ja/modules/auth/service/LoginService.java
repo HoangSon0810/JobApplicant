@@ -42,10 +42,11 @@ public class LoginService {
         );
 
         //Generate token with applicantId
-        String token = jwtTokenUtil.generateToken(applicant.getId());
+        String token = jwtTokenUtil.generateToken(applicant.getId(), applicant.getRole());
         return LoginResponse.builder()
                 .token(token)
                 .applicantId(applicant.getId())
+                .role(applicant.getRole())
                 .expiresIn(3600)
                 .build();
     }

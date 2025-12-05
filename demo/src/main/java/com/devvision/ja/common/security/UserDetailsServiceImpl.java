@@ -8,6 +8,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
 
@@ -29,7 +31,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         return User.builder()
                 .username(applicant.getEmail())
                 .password(applicant.getPassword())
-                .authorities("applicant")  // or empty list
+                .authorities(Collections.emptyList())  // or empty list
                 .accountExpired(false)
                 .accountLocked(false)
                 .credentialsExpired(false)

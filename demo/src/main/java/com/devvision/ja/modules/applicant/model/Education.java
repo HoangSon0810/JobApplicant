@@ -26,7 +26,6 @@ public class Education {
     //Duration: from Year to Year
     private Integer fromYear;
     private Integer toYear;
-    private boolean current;
 
     //optional: GPA 0..4
     private Double GPA;

@@ -5,6 +5,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -15,14 +16,12 @@ import java.io.IOException;
 import java.util.Collections;
 
 @Component
-
+@RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    @Autowired
-    private JwtTokenUtil jwtTokenUtil;
 
-    public JwtAuthenticationFilter(JwtTokenUtil jwtTokenUtil) {
-    }
+    private final JwtTokenUtil jwtTokenUtil;
+
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -35,8 +34,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             if(jwtTokenUtil.isValid(token)){
                 String applicantId = jwtTokenUtil.getUserId(token);
-
-                var auth = new UsernamePasswordAuthenticationToken(applicantId,null,Collections.emptyList());
+                String role = jwtTokenUtil.getRole(token);
+                var auth = new UsernamePasswordAuthenticationToken(applicantId,role,Collections.emptyList());
 
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }

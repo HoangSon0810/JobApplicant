@@ -1,6 +1,7 @@
 package com.devvision.ja.modules.applicant.controller;
 
 
+import com.devvision.ja.modules.applicant.model.Applicant;
 import jakarta.validation.Valid;
 import com.devvision.ja.modules.applicant.dto.ApplicantDTO;
 import com.devvision.ja.modules.applicant.dto.ApplicantRequest;
@@ -9,6 +10,7 @@ import com.devvision.ja.modules.applicant.service.ApplicantService;
 import com.devvision.ja.modules.applicant.service.EducationService;
 import com.devvision.ja.modules.applicant.service.ExperienceService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 
 @RestController
-@RequestMapping("/api/applicants")
+@RequestMapping("/applicants")
 public class ApplicantController {
 
     private final ApplicantService applicantService;
@@ -37,11 +39,18 @@ public class ApplicantController {
         this.assembler = assembler;
     }
 
+    //POST
+    @PostMapping("/add")
+    public ResponseEntity<Applicant> addApplicant(@Valid @RequestBody ApplicantRequest request){
+        Applicant saved = applicantService.addApplicant(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+
     // GET
-    @GetMapping("/profile/{email}")
-    public ResponseEntity<ApplicantDTO> getProfile(@PathVariable String email) {
-        // This assumes principal.getName() returns applicantId. Adapt to your auth.
-        return ResponseEntity.ok(applicantService.getProfileByEmail(email));
+    @GetMapping("/get/email/{email}")
+    public ResponseEntity<ApplicantDTO> getProfileByEmail(@PathVariable String email) {
+        ApplicantDTO profile = applicantService.getApplicantProfileByEmail(email);
+        return ResponseEntity.ok(profile);
     }
 
     // PUT
@@ -60,7 +69,7 @@ public class ApplicantController {
         ApplicantRequest req = new ApplicantRequest();
         req.setCountry(country);
         req.setCity(city);
-        req.setAddress(address);
+        req.setStressAddress(address);
         applicantService.updateProfile(applicantId, req);
         return ResponseEntity.ok().build();
     }

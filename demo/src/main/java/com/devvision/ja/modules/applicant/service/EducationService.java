@@ -40,7 +40,6 @@ public class EducationService {
         e.setInstitution(request.getInstitution());
         e.setFromYear(request.getFromYear());
         e.setToYear(request.getToYear());
-        e.setCurrent(request.getCurrent());
         e.setGPA(request.getGPA());
         e.setCreatedAt(Instant.now());
         e.setUpdatedAt(Instant.now());
@@ -74,7 +73,6 @@ public class EducationService {
         education.setInstitution(request.getInstitution());
         education.setFromYear(request.getFromYear());
         education.setToYear(isCurrent ? null : request.getToYear());
-        education.setCurrent(isCurrent);
         education.setGPA(request.getGPA());
         education.setUpdatedAt(Instant.now());
 
@@ -101,12 +99,9 @@ public class EducationService {
     }
 
     //GET one by ID
-    public EducationDTO getEducationById(String applicantId, String educationId){
-        Education education = educationRepository.findById(educationId)
-                .orElseThrow(()-> new IllegalArgumentException("Education not found"));
-        if(!education.getApplicantId().equals(applicantId)){
-            throw new SecurityException("Not authorized");
-        }
+    public EducationDTO getEducationById(String applicantId){
+        Education education = educationRepository.findById(applicantId)
+                .orElseThrow(() -> new RuntimeException("Cant find education by applicant id: " + applicantId));
         return toDTO(education);
     }
 
@@ -117,7 +112,6 @@ public class EducationService {
         educationDTO.setInstitution(education.getInstitution());
         educationDTO.setFromYear(education.getFromYear());
         educationDTO.setToYear(education.getToYear());
-        educationDTO.setCurrent(education.isCurrent());
         educationDTO.setGpa(education.getGPA());
         return educationDTO;
     }

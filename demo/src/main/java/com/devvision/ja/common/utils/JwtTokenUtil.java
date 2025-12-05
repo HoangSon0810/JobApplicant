@@ -1,5 +1,6 @@
 package com.devvision.ja.common.utils;
 
+import com.devvision.ja.modules.applicant.model.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 
@@ -26,7 +27,7 @@ public class JwtTokenUtil {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String generateToken(String userId){
+    public String generateToken(String userId, Role role){
        long nowMillis = System.currentTimeMillis();
        Date now = new Date(nowMillis);
        Date expiryDate = new Date(nowMillis + expiration * 1000L);
@@ -34,12 +35,16 @@ public class JwtTokenUtil {
        return Jwts.builder()
                .id(java.util.UUID.randomUUID().toString())
                .subject(userId)
+               .claim("role",role)
                .issuedAt(now)
                .expiration(expiryDate)
                .signWith(getSigningKey())
                .compact();
     }
 
+    public String getRole(String token){
+        return getClaims(token).getSubject();
+    }
     public String getUserId(String token){
         return getClaims(token).getSubject();
     }
