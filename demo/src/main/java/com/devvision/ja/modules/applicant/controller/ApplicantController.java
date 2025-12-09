@@ -41,7 +41,7 @@ public class ApplicantController {
 
     //POST
     @PostMapping("/add")
-    public ResponseEntity<Applicant> addApplicant(@Valid @RequestBody ApplicantRequest request){
+    public ResponseEntity<Applicant> addApplicant(@Valid @RequestBody ApplicantDTO request){
         Applicant saved = applicantService.addApplicant(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }

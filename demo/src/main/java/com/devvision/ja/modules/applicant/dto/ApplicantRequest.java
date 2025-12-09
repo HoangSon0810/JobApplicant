@@ -1,10 +1,15 @@
 package com.devvision.ja.modules.applicant.dto;
 
+import com.devvision.ja.modules.applicant.model.Education;
+import com.devvision.ja.modules.applicant.model.Experience;
 import com.devvision.ja.modules.applicant.model.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 //Used when clients send data to server (POST/PUT)
 @Getter
@@ -23,11 +28,14 @@ public class ApplicantRequest {
     private String stressAddress;
     private String city;
     private String country;
-    private Role role;
+
     private String profileImageUrl;
 
     @Size(max = 1000)
     private String objectiveSummary;
+
+    private List<Education> educations = new ArrayList<>();
+    private List<Experience> experiences = new ArrayList<>();
 
 
 }

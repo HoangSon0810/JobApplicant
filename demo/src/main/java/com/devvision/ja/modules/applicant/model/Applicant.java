@@ -8,6 +8,8 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Document(collection = "applicants")
@@ -46,5 +48,8 @@ public class Applicant {
     private Instant updatedAt;
 
     private Instant deletedAt;
+
+    private List<Education> educations = new ArrayList<>();
+    private List<Experience> experiences = new ArrayList<>();
 
 }

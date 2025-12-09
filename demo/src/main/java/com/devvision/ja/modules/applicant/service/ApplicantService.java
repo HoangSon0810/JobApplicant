@@ -102,8 +102,8 @@ public class ApplicantService {
         return applicantProfile.assemble(a, educations, experiences);
     }
 
-    //ADD
-    public Applicant addApplicant(ApplicantRequest request){
+    //ADD: status: worked (applicable for Admin feature)
+    public Applicant addApplicant(ApplicantDTO request){
         //Check emails is existed ?
         if(applicantRepository.existsByEmail(request.getEmail())){
             throw new RuntimeException("Email already in use");
@@ -114,7 +114,7 @@ public class ApplicantService {
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .phone(request.getPhone())
-                .stressAddress(request.getStressAddress())
+                .stressAddress(request.getStreetAddress())
                 .city(request.getCity())
                 .country(request.getCountry())
                 .role(request.getRole())
@@ -124,12 +124,13 @@ public class ApplicantService {
                 .isArchived(false)
                 .createdAt(Instant.now())
                 .updatedAt(Instant.now())
+                .educations(requ)
                 .build();
 
         return applicantRepository.save(applicant);
     }
 
-    //GET
+    //GET: status: worked
     public ApplicantDTO getApplicantProfileByEmail(String email){
         Applicant applicant = applicantRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Applicant not found with email: " + email));
